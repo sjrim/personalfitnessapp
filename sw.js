@@ -1,6 +1,6 @@
 // Caches the app so it opens with no signal. Workout data is never touched here.
-const C = 'onelift-1', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+const C = 'onelift-3', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('onelift-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
